@@ -1,0 +1,10 @@
+{
+  "description": "Organiza tareas y actividad en un calendario mensual con categorías de colores más visibles, facilitando el seguimiento de pendientes y rutinas.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
