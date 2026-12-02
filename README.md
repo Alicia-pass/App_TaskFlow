@@ -1,5 +1,5 @@
 # App_TaskFlow
-Aplicación que permite crear, eliminar, filtrar y completar tareas
+Aplicación creada para gestionar tareas
 
 # Descripción
 
@@ -16,7 +16,6 @@ Aplicación que permite crear, eliminar, filtrar y completar tareas
 - Figma
 
 # Instalación
-
-# Capturas de pantalla
-
+Local: http://localhost:8443/
+Network: http://192.168.0.100:8443/  Wi-Fi
 # Licencia
