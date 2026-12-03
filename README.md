@@ -17,5 +17,4 @@ Aplicación creada para gestionar tareas
 
 # Instalación
 Local: http://localhost:8443/
-Network: http://192.168.0.100:8443/  Wi-Fi
 # Licencia

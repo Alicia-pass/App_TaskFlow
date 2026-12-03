@@ -32,22 +32,14 @@ document.querySelectorAll("[data-icon]").forEach((element) => { element.innerHTM
 // Replace the search placeholder with a direct icon for consistent positioning.
 $(".search-symbol").outerHTML = icon("search");
 
-function initialTasks() {
-  return [
-    { id: 1, title: "Preparar presentación del proyecto", description: "Revisar las métricas y preparar las diapositivas finales.", category: "Trabajo", date: offsetDate(0), time: "10:00", completed: false },
-    { id: 2, title: "Comprar ingredientes para la cena", description: "Verduras, pasta fresca y algo para el postre.", category: "Familia", date: offsetDate(0), time: "18:30", completed: false },
-    { id: 3, title: "Reservar entradas para el concierto", description: "", category: "Ocio", date: offsetDate(1), time: "12:00", completed: false },
-    { id: 4, title: "Enviar informe mensual", description: "Informe de rendimiento del equipo.", category: "Trabajo", date: offsetDate(-1), time: "16:00", completed: true },
-    { id: 5, title: "Llamar a mamá", description: "", category: "Familia", date: offsetDate(-2), time: "19:00", completed: true },
-  ];
-}
 function loadTasks() {
   try {
     const saved = localStorage.getItem("taskflow-tasks");
-    const tasks = saved ? JSON.parse(saved) : initialTasks();
-    return Array.isArray(tasks) ? tasks : initialTasks();
-  } catch { return initialTasks(); }
+    const tasks = saved ? JSON.parse(saved) : [];
+    return Array.isArray(tasks) ? tasks : [];
+  } catch { return []; }
 }
+
 const state = { tasks: loadTasks(), filter: "Todas", category: null, selectedDate: null, search: "", month: new Date(), menu: null };
 let form = null;
 let picker = null;
@@ -123,7 +115,7 @@ function render(keepCalendar = false) {
 }
 function openModal(task, date) {
   returnFocus = document.activeElement;
-  form = task ? { ...task } : { id: 0, title: "", description: "", category: "Trabajo", date: date || state.selectedDate || offsetDate(0), time: "09:00", completed: false };
+  form = task ? { ...task } : { id: 0, title: "", description: "", category: "Trabajo", date: date || state.selectedDate || offsetDate(0), time: "10:00", completed: false };
   picker = null;
   $("#modal-root").innerHTML = `<div class="overlay"><form class="modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
     <div class="row between modal-heading"><div><h2 id="task-modal-title">${form.id ? "Editar tarea" : "Nueva tarea"}</h2><p class="muted">Añade los detalles para organizarte mejor.</p></div><button type="button" class="icon-button" data-action="close" aria-label="Cerrar formulario">${icon("close")}</button></div>
@@ -177,7 +169,7 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
   const { action, value, id } = button.dataset;
-  const task = state.tasks.find((item) => item.id === Number(id));
+  const task = state.tasks.find((item) => String(item.id) === id);
   if (action === "create" || action === "edit") { openModal(action === "edit" ? task : null); return; }
   if (action === "close") { closeModal(); return; }
   if (action === "picker") {
@@ -205,7 +197,7 @@ document.addEventListener("click", (event) => {
   if (action === "date") { state.selectedDate = value; state.category = null; }
   if (action === "menu") state.menu = state.menu === task?.id ? null : task?.id;
   if (action === "toggle" && task) { task.completed = !task.completed; persist(); }
-  if (action === "delete") { state.tasks = state.tasks.filter((item) => item.id !== Number(id)); state.menu = null; persist(); }
+  if (action === "delete") { state.tasks = state.tasks.filter((item) => String(item.id) !== id); state.menu = null; persist(); }
   render(action === "date");
   if (action === "clear-search") $("#search").focus();
   else {
@@ -221,7 +213,7 @@ document.addEventListener("submit", (event) => {
   if (!event.target.matches(".modal")) return;
   event.preventDefault();
   if (picker || !form.title.trim()) return;
-  const saved = { ...form, title: form.title.trim(), id: form.id || Date.now() };
+  const saved = { ...form, title: form.title.trim(), id: form.id || crypto.randomUUID() };
   state.tasks = form.id ? state.tasks.map((task) => task.id === form.id ? saved : task) : [...state.tasks, saved];
   persist(); render(); closeModal();
 });
