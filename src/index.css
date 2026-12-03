@@ -1,5 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 
+@import "tailwindcss";
+
 :root { font-family: "DM Sans", sans-serif; color: #202033; background: #f6f7fb; font-synthesis: none; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }
 body { margin: 0; overflow-x: hidden; }
