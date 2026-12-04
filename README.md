@@ -1,22 +1,27 @@
 # App_TaskFlow
-Aplicación que permite crear, eliminar, filtrar y completar tareas
+Aplicación para organizar tareas
 
 # Descripción
+TaskFlow es una aplicación que permite la organización y la gestión de tus tareas
 
 # Características
 - Gestionar tareas
-- Oraganizar actividades
-- Interfaz sencilla e intuitiva
+- Comprobar el estado de las tareas
 
 # Tecnologías utilizadas
 - Visual Studio Code
 - HTML
+- TypeScript
 - JavaScript
-- CSS
+- CSS y Tailwind CSS
+- Vercel
 - Figma
 
 # Instalación
+-Clonar el repositorio : https://github.com/Alicia-pass/TaskFlow-app
+-Instalar la dependencia: npm install
+-Iniciar el servidor: npm run dev
+-Copiar el servidor: http://localhost:8443/
 
-# Capturas de pantalla
+# Estructura
 
-# Licencia
