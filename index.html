@@ -3,68 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><!-- figma:title --></title>
-    <!-- figma:head-start -->
+    <title>TaskFLow-Gestiona tus tareas</title>
     <link rel="stylesheet" href="./src/index.css" />
-    <!-- figma:head-end -->
   </head>
   <body>
-    <!-- figma:body-start -->
-    <div id="root">
-      <header class="header">
-        <div class="brand"><span class="brand-mark" data-icon="check"></span><span>Task<span class="accent">Flow</span></span></div>
-        <div class="search">
-          <span data-icon="search" class="search-symbol"></span>
-          <input id="search" aria-label="Buscar una tarea" placeholder="Buscar una tarea..." />
-          <button id="clear-search" aria-label="Limpiar búsqueda y mostrar todas las tareas" hidden data-action="clear-search" data-icon="close"></button>
-        </div>
-        <div class="profile"><div class="avatar">AP</div><div class="profile-copy"><strong>Alicia Pastor</strong><p class="muted small">Mi espacio</p></div></div>
-      </header>
-      <p id="storage-notice" class="storage-notice" role="status" hidden>No se pueden guardar los cambios en este navegador. Se conservarán solo mientras esta página siga abierta.</p>
-      <div class="layout">
-        <aside class="sidebar">
-          <button class="primary" data-action="create"><span data-icon="plus"></span>Nueva tarea</button>
-          <div id="desktop-stats"></div>
-          <nav aria-label="Vistas de tareas" class="nav-section"><p class="nav-label">VISTA</p><div id="views"></div></nav>
-          <nav aria-label="Categorías" class="nav-section"><p class="nav-label">CATEGORÍAS</p><div id="categories"></div></nav>
-        </aside>
-        <main>
-          <div class="welcome"><div><p class="date" id="today-label"></p><h1>¡Bienvenida Alicia!</h1><p class="muted">Organiza tu día y haz que cada tarea cuente.</p></div><button class="primary mobile-create" data-action="create"><span data-icon="plus"></span>Nueva tarea</button></div>
-          <div class="mobile-stats" id="mobile-stats"></div>
-          <section aria-labelledby="tasks-title">
-            <div class="section-heading"><div><h2 id="tasks-title">Mis tareas</h2><p id="task-count" class="small muted" aria-live="polite"></p></div><button class="link" id="clear-filter" data-action="clear-filter" hidden>Limpiar filtro</button></div>
-            <div id="tasks" class="task-list"></div>
-            <div id="calendar" class="calendar"></div>
-          </section>
-        </main>
-      </div>
-    </div>
-    <div id="modal-root"></div>
-    <template id="task-template">
-      <article class="task">
-        <button 
-        class="icon-button  check-button"
-        data-action="toggle"
-        aria-label="Marcar como completada"
-        >
-        <span class="check-box"></span>
-      </button>
-      <div class="task-body">
-        <div class="task-title">
-        <h3></h3>
-        <button class="icon button menu-button" data-action="menu"></button>
-        </div>
-        <p class="task-description"></p>
+    <main class="workspace">
+      <section class="task-space" aria-labelledby="welcome-title">
+        <div class="wordmark">TaskFlow<span>.</span></div>
+        <header class="welcome"><div><h1 id="welcome-title">Tus tareas</h1><p class="muted">Una cosa cada vez.</p></div><button id="new-task" type="button" class="button button-primary" aria-expanded="false" aria-controls="form-host"><span aria-hidden="true">+</span>Nueva tarea</button></header>
+        <div id="form-host" hidden></div>
+        <p id="status" class="status muted" role="status" aria-live="polite"></p>
+        <section class="tasks-section" aria-labelledby="tasks-title">
+          <div class="section-heading"><h2 id="tasks-title">Tus tareas</h2>
+            <span id="task-count" class="muted">0 tareas</span></div>
+          <nav class="task-filters" aria-label="Filtros de tareas">
+            <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button type="button"  data-filter="pending" aria-pressed="false">Pendientes</button>
+            <button type="button"  data-filter="completed" aria-pressed="false">Completadas</button>
+          </nav>
+          <p id="empty" class="empty">Todavía no tienes tareas.<br />Añade tu primera tarea.</p>
+          <ul id="tasks" class="task-list"></ul>
+        </section>
+      </section>
+      <aside class="statistics" aria-labelledby="statistics-title">
+        <h2 id="statistics-title">Tus Estadísticas</h2>
+        <dl class="stat-list" aria-live="polite">
+          <div class="stat"><dt><span class="stat-dot total-dot"></span>Total de tareas</dt><dd id="total">0</dd></div>
+          <div class="stat"><dt><span class="stat-dot pending-dot"></span>Pendientes</dt><dd id="pending">0</dd></div>
+          <div class="stat"><dt><span class="stat-dot completed-dot"></span>Completadas</dt><dd id="completed">0</dd></div>
+        </dl>
+        <p class="storage-note muted">Las tareas se guardan en este navegador.</p>
+      </aside>
+    </main>
 
-        <div class="metadata">
-          <div class="category"></div>
-          <div class="task-date"></div>
-          <div class="task-time"></div>
-        </div>
-      </div>
-    </article>
+    <template id="task-form-template">
+      <form id="task-form" class="task-form">
+        <h2>Nueva tarea</h2>
+        <div class="field-group"><label for="task-title">Título de la tarea <span class="required-note">(obligatorio)</span></label><input id="task-title" name="title" placeholder="Por ejemplo, preparar la reunión" required maxlength="160" autocomplete="off" /></div>
+        <div class="field-group"><label for="task-description">Descripción <span class="required-note">(opcional)</span></label><textarea id="task-description" name="description" placeholder="Añade algún detalle si lo necesitas" rows="2" maxlength="1000"></textarea></div>
+        <div class="form-actions"><button type="reset" class="button button-secondary">Cancelar</button><button type="submit" class="button button-primary"><span aria-hidden="true">+</span>Añadir tarea</button></div>
+      </form>
+    </template>
+
+    <template id="task-template">
+      <li class="task-item">
+        <label class="task-checkbox"><input type="checkbox" /><span class="checkbox-label">Completar tarea</span></label>
+        <div class="task-content"><h3 class="task-title"></h3><p class="task-description muted"></p></div>
+        <button type="button" class="delete-task" data-action="delete" aria-label="Eliminar tarea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6" /></svg></button>
+      </li>
     </template>
     <script type="module" src="./src/main.js"></script>
-    <!-- figma:body-end -->
   </body>
 </html>
